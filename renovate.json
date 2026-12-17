@@ -82,6 +82,11 @@
       "description": "Keep within @vitejs/plugin-react's peer range for oxc-transform-react; raise this when the plugin's range moves",
       "matchPackageNames": ["oxc-transform-react"],
       "allowedVersions": "<0.157.0"
+    },
+    {
+      "description": "vite is aliased to the vite-plus-core that vite-plus ships, so the Vite plugins type against the same Vite; update them in one PR",
+      "matchPackageNames": ["vite-plus", "@voidzero-dev/vite-plus-core"],
+      "groupName": "Vite+"
     }
   ]
 }
