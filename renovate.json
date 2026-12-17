@@ -68,6 +68,12 @@
       "groupName": "Playwright"
     },
     {
+      "description": "MCR has no release timestamps, so a minimum release age would hold the image back forever and split it from @playwright/test, whose own age already gates the group",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["mcr.microsoft.com/playwright"],
+      "minimumReleaseAge": null
+    },
+    {
       "description": "@vitejs/plugin-react only accepts certain oxc-transform-react versions, so update them in one PR",
       "matchPackageNames": ["@vitejs/plugin-react", "oxc-transform-react"],
       "groupName": "React plugin"
