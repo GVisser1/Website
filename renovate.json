@@ -1,72 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:best-practices", ":rebaseStalePrs"],
-  "timezone": "Europe/Amsterdam",
-  "schedule": ["before 6am on monday"],
-  "labels": ["dependencies"],
-  "commitMessagePrefix": "{{#if isMajor}}Major{{else}}{{#if isMinor}}Minor{{else}}{{#if isPatch}}Patch{{else}}Update{{/if}}{{/if}}{{/if}}",
-  "platformAutomerge": false,
-  "vulnerabilityAlerts": {
-    "labels": ["security"]
-  },
-  "lockFileMaintenance": {
-    "enabled": true,
-    "schedule": ["before 6am on monday"]
-  },
+  "extends": ["github>GVisser1/renovate"],
   "packageRules": [
-    {
-      "matchUpdateTypes": ["pin", "pinDigest"],
-      "enabled": false
-    },
-    {
-      "matchManagers": ["npm"],
-      "matchDepTypes": ["dependencies"],
-      "groupName": "production dependencies",
-      "matchUpdateTypes": ["minor", "patch"]
-    },
-    {
-      "matchManagers": ["npm"],
-      "matchDepTypes": ["devDependencies"],
-      "groupName": "development dependencies",
-      "matchUpdateTypes": ["minor", "patch"]
-    },
-    {
-      "matchManagers": ["npm"],
-      "matchUpdateTypes": ["minor", "patch"],
-      "minimumReleaseAge": "3 days",
-      "automerge": false
-    },
-    {
-      "matchManagers": ["npm"],
-      "matchUpdateTypes": ["major"],
-      "minimumReleaseAge": "14 days",
-      "automerge": false
-    },
-    {
-      "matchManagers": ["github-actions"],
-      "groupName": "github-actions",
-      "addLabels": ["github-actions"],
-      "minimumReleaseAge": "7 days",
-      "matchUpdateTypes": ["minor", "patch"],
-      "automerge": false
-    },
-    {
-      "matchManagers": ["github-actions"],
-      "matchUpdateTypes": ["major"],
-      "minimumReleaseAge": "14 days",
-      "automerge": false
-    },
-    {
-      "description": "The e2e workflow's Playwright image must match @playwright/test, so update them in one PR",
-      "matchPackageNames": ["@playwright/test", "mcr.microsoft.com/playwright"],
-      "groupName": "Playwright"
-    },
-    {
-      "description": "MCR has no release timestamps, so a minimum release age would hold the image back forever and split it from @playwright/test, whose own age already gates the group",
-      "matchDatasources": ["docker"],
-      "matchPackageNames": ["mcr.microsoft.com/playwright"],
-      "minimumReleaseAge": null
-    },
     {
       "description": "@vitejs/plugin-react only accepts certain oxc-transform-react versions, so update them in one PR",
       "matchPackageNames": ["@vitejs/plugin-react", "oxc-transform-react"],
@@ -76,12 +11,6 @@
       "description": "Keep within @vitejs/plugin-react's peer range for oxc-transform-react; raise this when the plugin's range moves",
       "matchPackageNames": ["oxc-transform-react"],
       "allowedVersions": "<0.157.0"
-    },
-    {
-      "description": "vite is aliased to the vite-plus-core that vite-plus pins, so the Vite plugins type against the same Vite; update them in one PR, with one release age because a vite-plus minor can ship with a core patch",
-      "matchPackageNames": ["vite-plus", "@voidzero-dev/vite-plus-core"],
-      "groupName": "Vite+",
-      "minimumReleaseAge": "3 days"
     }
   ]
 }
