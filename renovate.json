@@ -84,9 +84,10 @@
       "allowedVersions": "<0.157.0"
     },
     {
-      "description": "vite is aliased to the vite-plus-core that vite-plus ships, so the Vite plugins type against the same Vite; update them in one PR",
+      "description": "vite is aliased to the vite-plus-core that vite-plus pins, so the Vite plugins type against the same Vite; update them in one PR, with one release age because a vite-plus minor can ship with a core patch",
       "matchPackageNames": ["vite-plus", "@voidzero-dev/vite-plus-core"],
-      "groupName": "Vite+"
+      "groupName": "Vite+",
+      "minimumReleaseAge": "7 days"
     }
   ]
 }
